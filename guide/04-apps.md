@@ -2,6 +2,12 @@
 
 A Databricks App is a web application that runs inside the workspace: Streamlit, Dash, Gradio, Flask, or Node. It sits next to the data, signs users in with the workspace's own login, and reaches SQL warehouses, model endpoints, and Genie without credentials leaving the platform.
 
+## What the business gets
+
+An app shortens the distance between seeing a number and acting on it. With a dashboard, a person reads the number and then opens another system to do something about it: file a request, correct a record, ask for a maintenance window. An app puts that step on the same screen, under the same login.
+
+The request is recorded next to the data, so there is a trail of who asked and who approved. And because the app reads through the catalog, one screen can serve a whole operation while each person sees only the sites and rows their role allows. Nobody has to build and maintain a copy of the screen per department.
+
 ## When an app is the right answer
 
 - People need to do something a dashboard cannot: enter data, approve a request, trigger a job, talk to an agent.
