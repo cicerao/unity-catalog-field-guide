@@ -1,0 +1,85 @@
+# Unity Catalog field guide
+
+How I set up and run Unity Catalog on Databricks, and how the same governance carries into GenAI and Databricks Apps. What to do, what to avoid, and why, with examples from three business domains: people (HR), finance, and field operations.
+
+This is a guide and a set of SQL scripts. It was written in December 2026 and every product claim was checked against the Databricks documentation on that date. Databricks renames things often, so the last section maps the names I use to the ones you may know.
+
+## Who this is for
+
+An architect or lead engineer who has to answer three questions in the same week:
+
+1. How do we organize catalogs so that twenty departments can share one platform without seeing each other's data?
+2. Someone wants an assistant on top of the HR tables. What exactly stops it from showing a salary to the wrong person?
+3. Should this be a Databricks App?
+
+The documentation answers each feature well. It does not tell you which decision to make first, or which default will hurt in a year. That is what this guide is for.
+
+## The short version
+
+Seven positions I hold. Each one has a chapter behind it.
+
+1. **The catalog is the unit of isolation, and the domain is the unit of ownership.** Environments get catalogs. Domains get schemas, an owner group, and a steward.
+2. **Grant to groups that come from the identity provider. Never to a person.** A grant to a person is a grant nobody remembers in a year.
+3. **Row and column rules belong in the catalog, once.** A rule written into a report has to be remembered by every future report, app, and agent.
+4. **Every GenAI feature is a new reader of your data, and each one enforces access differently.** A Genie Agent runs with the permissions of the person asking. A search index does not apply your row filters. You have to know which is which before the first demo.
+5. **The definition comes before the agent.** If two departments mean different things by headcount, the agent will give one of them the wrong number with great confidence.
+6. **An app should run as the user whenever the data has per user rules.** An app that runs as its own service principal shows every user the same rows.
+7. **Audit is a query you run on a schedule.** Access that is never reviewed only grows.
+
+## Chapters
+
+| | Chapter | The question it answers |
+|---|---|---|
+| 1 | [Layout](guide/01-layout.md) | Catalogs, schemas, environments, storage, and where a domain lives |
+| 2 | [Access](guide/02-access.md) | Groups, grants, ownership, row filters, column masks, and tag based policies |
+| 3 | [GenAI on governed data](guide/03-genai.md) | Genie Agents, AI Search, agent tools, the gateway, evaluation, and where access rules stop applying |
+| 4 | [Databricks Apps](guide/04-apps.md) | When an app is the right answer, and the two ways it can authenticate |
+| 5 | [Operations](guide/05-operations.md) | Audit, lineage, cost, and the access review |
+| 6 | [Three domains](guide/06-three-domains.md) | The same rules applied to people, finance, and field operations |
+
+The scripts in [`sql/`](sql/) implement what the chapters describe.
+
+## What I have run and what I have studied
+
+A guide like this is only useful if you know which parts come from production and which come from the documentation.
+
+| Topic | Where it comes from |
+|---|---|
+| Catalog and schema layout, account groups, grants, ownership | Production. I set up the groups and grants on the platform I ran |
+| Volumes, cluster policies, Lakehouse Federation to an on premises SQL Server | Production |
+| System tables for access and cost audit | Production |
+| Pipelines with expectations, bundles for promotion between environments | Production |
+| Genie on three domains: production, HR, and forestry | Production |
+| Row access by manager and masking of personal data | Production on Snowflake. The Unity Catalog version here is the same design in Databricks syntax |
+| Tag based policies (ABAC) | Studied and written from the documentation. Not run by me in production |
+| Databricks Apps | Evaluated for a real use case. We chose another path, and chapter 4 says why and when I would choose differently |
+| AI Search, Unity Gateway, MLflow evaluation of agents | Studied. My production retrieval ran on pgvector and on Snowflake, and my evaluation sets are in my other repositories |
+
+The SQL in this repository was written against the documentation and has not been executed here. Run it in a development catalog first. Where a statement depends on a feature in preview, the script says so.
+
+## Names that changed
+
+If you learned Databricks before 2026, some of these will be new. The interfaces often keep the old name.
+
+| Name today | Name you may know |
+|---|---|
+| Genie Agents | Genie spaces |
+| Databricks AI Search | Vector Search |
+| Unity Gateway | AI Gateway, Mosaic AI Gateway |
+| Lakeflow pipeline | Delta Live Tables, DLT |
+| Lakeflow Jobs | Workflows, Jobs |
+| Declarative Automation Bundles | Databricks Asset Bundles |
+| OpenSharing | Delta Sharing |
+| Data profiling | Lakehouse Monitoring |
+| Standard access mode | Shared access mode |
+| Dedicated access mode | Single user access mode |
+
+Source: [Renamed and deprecated Databricks product names](https://docs.databricks.com/aws/en/resources/product-name-changes).
+
+## About me
+
+Cicero Meschke, Orlando, FL. [linkedin.com/in/cicerovm](https://www.linkedin.com/in/cicerovm). The platform behind these opinions is described in [platform-case-study](https://github.com/cicerao/platform-case-study).
+
+## License
+
+MIT
