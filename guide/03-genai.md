@@ -4,6 +4,16 @@ Every GenAI feature is a new way to read your data. The governance question is a
 
 The answer is different for each feature. This chapter goes through them one by one.
 
+## What the business gets
+
+Most of this chapter is about what can go wrong, so here is what goes right first.
+
+The gain I have measured is time to an answer. On the HR assistant described in the README, a question that used to take three to four days came back in under a minute, and people asked more than 200 of them a week. Those questions already existed. People had stopped asking them because the wait was longer than the decision could hold.
+
+The second gain is reach. A dashboard answers the questions someone planned for. A supervisor's real question is usually one step past it: why this shift was lower, or what the week looks like with this forecast. An assistant on governed tables lets that person ask in their own words and get the number from the same definition the dashboard uses.
+
+Both gains end with the first wrong number, which is why the rest of the chapter is about permissions and definitions. And where the question is the same every morning, a dashboard is cheaper to run and faster to read. I use a model where the questions vary and the person cannot wait for an analyst.
+
 ## The map
 
 | Feature | What it is | Whose permissions apply |
