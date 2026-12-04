@@ -43,7 +43,7 @@ The harder problem with Genie is meaning. I ran Genie on three domains: producti
 
 ## AI Search and the rule that does not carry over
 
-AI Search, formerly Vector Search, builds an index from a table so that an agent can retrieve passages by meaning. The index is an object in Unity Catalog, with its own grants.
+AI Search, formerly Vector Search, builds an index from a table so that an agent can retrieve passages by meaning. The index is an object in Unity Catalog, with its own grants. I used it, together with Model Serving, on a forestry management system, to answer questions about the system and to support analysis.
 
 Here is the trap, and it is in the documentation in plain words:
 

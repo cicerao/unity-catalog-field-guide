@@ -43,7 +43,7 @@ GRANT USE SCHEMA, SELECT ON SCHEMA prod.people TO `people-analysts`;
 
 ## Which rows and columns
 
-Two mechanisms do the same job at different scales.
+Two mechanisms do the same job at different scales. I have run the first in production, on Unity Catalog and on Snowflake. The second I know from the documentation.
 
 **Table level filters and masks.** A SQL function attached to one table or one column.
 

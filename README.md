@@ -26,6 +26,20 @@ Seven positions I hold. Each one has a chapter behind it.
 6. **An app should run as the user whenever the data has per user rules.** An app that runs as its own service principal shows every user the same rows.
 7. **Audit is a query you run on a schedule.** Access that is never reviewed only grows.
 
+## Where these positions come from
+
+I built and ran one data platform for six years, for an industrial group with 5,000 employees and six sites in three countries. By the end it had more than 300 daily users in 20 departments and read from more than 50 source systems. It ran on more than one engine. Databricks with Unity Catalog was one of them, next to Snowflake, so I have applied the same access design in both.
+
+Four habits from those years shape every chapter.
+
+I ship something small first and let governance grow with use. My first delivery on that platform was forest inventory, four weeks after I started. The operations manager and his supervisor dropped their spreadsheet and ran the operation from it. A catalog design that nobody uses protects nothing, so a domain enters the catalog when it has an owner and a first use.
+
+I settle the definition before I build the assistant. On the HR assistant, operations counted everyone on the shift schedule and HR counted from the time clock. The time clock won, because payroll pays against it. That assistant, on Snowflake, went on to answer more than 200 questions a week over 2,000 documents, in under a minute. The same questions used to take three to four days.
+
+I make trust something a user can check. The finance marts on Databricks were reconciled against the ERP on every run. When I moved more than 30 jobs to Databricks, the old and the new ran in parallel with reconciliation until the cutover. Pipeline expectations caught duplicated tax amounts and wrong tax rates on invoice items.
+
+I treat cost and access as things to review, with queries, on a schedule. One review of warehouses on Snowflake cut their cost by 70 percent. Chapter 5 has the Databricks version of those queries.
+
 ## Chapters
 
 | | Chapter | The question it answers |
@@ -50,10 +64,11 @@ A guide like this is only useful if you know which parts come from production an
 | System tables for access and cost audit | Production |
 | Pipelines with expectations, bundles for promotion between environments | Production |
 | Genie on three domains: production, HR, and forestry | Production |
-| Row access by manager and masking of personal data | Production on Snowflake. The Unity Catalog version here is the same design in Databricks syntax |
+| Row filters and column masks | Production, on Unity Catalog and on Snowflake |
 | Tag based policies (ABAC) | Studied and written from the documentation. Not run by me in production |
 | Databricks Apps | Evaluated for a real use case. We chose another path, and chapter 4 says why and when I would choose differently |
-| AI Search, Unity Gateway, MLflow evaluation of agents | Studied. My production retrieval ran on pgvector and on Snowflake, and my evaluation sets are in my other repositories |
+| AI Search and Model Serving | Used on a forestry management system, to answer questions about the system and to support analysis |
+| Unity Gateway, MLflow evaluation of agents | Studied. My evaluation sets are in my other repositories |
 
 The SQL in this repository was written against the documentation and has not been executed here. Run it in a development catalog first. Where a statement depends on a feature in preview, the script says so.
 
