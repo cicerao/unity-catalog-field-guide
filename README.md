@@ -30,7 +30,7 @@ Seven positions I hold. Each one has a chapter behind it.
 
 I built and ran one data platform for six years, for an industrial group with 5,000 employees and six sites in three countries. By the end it had more than 300 daily users in 20 departments and read from more than 50 source systems. It ran on more than one engine. Databricks with Unity Catalog was one of them, next to Snowflake, so I have applied the same access design in both.
 
-Four habits from those years shape every chapter.
+Five habits from those years shape every chapter.
 
 I ship something small first and let governance grow with use. My first delivery on that platform was forest inventory, four weeks after I started. The operations manager and his supervisor dropped their spreadsheet and ran the operation from it. A catalog design that nobody uses protects nothing, so a domain enters the catalog when it has an owner and a first use.
 
@@ -39,6 +39,8 @@ I settle the definition before I build the assistant. On the HR assistant, opera
 I make trust something a user can check. The finance marts on Databricks were reconciled against the ERP on every run. When I moved more than 30 jobs to Databricks, the old and the new ran in parallel with reconciliation until the cutover. Pipeline expectations caught duplicated tax amounts and wrong tax rates on invoice items.
 
 I treat cost and access as things to review, with queries, on a schedule. One review of warehouses on Snowflake cut their cost by 70 percent. Chapter 5 has the Databricks version of those queries.
+
+I count a platform as delivered when people use it without me. None of the 20 departments reported to me, and all of them adopted it. Each department head put a name on their own numbers, and I measured each delivery against the manual process it replaced: stockouts down 17 percent, and a 10 percent revenue uplift and a 15 percent cost reduction supported by what ran on the platform.
 
 ## Chapters
 
