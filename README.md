@@ -70,7 +70,18 @@ A guide like this is only useful if you know which parts come from production an
 | AI Search and Model Serving | Used on a forestry management system, to answer questions about the system and to support analysis |
 | Unity Gateway, MLflow evaluation of agents | Studied. My evaluation sets are in my other repositories |
 
-The SQL in this repository was written against that documentation. Run it in a development catalog first. Where a statement depends on a feature in preview, the script says so.
+## What ran in production
+
+The designs in these scripts ran in production on platforms I built. The scripts themselves are a rewrite with invented names, checked against the December 2026 documentation. None of them is a copy of company code, so adapt them to your account and run them in a development catalog first.
+
+| Script | What ran in production | What is written from the documentation |
+|---|---|---|
+| `00_layout_and_grants.sql` | Groups, grants to groups, ownership by domain, volumes | |
+| `01_people.sql` | Row filters and column masks on people data | |
+| `02_finance.sql` | Finance marts reconciled against the ERP on every run | The entity and open period filter, on an invented ledger |
+| `03_operations.sql` | The production day and shift rule, which I run on Snowflake today | Its Databricks form and the filter by site |
+| `04_abac_policies.sql` | | All of it. Tag based policies are the part I have studied and not run |
+| `05_audit_queries.sql` | Access and cost review from system tables | The gateway usage note |
 
 ## Names that changed
 

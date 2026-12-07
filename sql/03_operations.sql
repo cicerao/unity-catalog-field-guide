@@ -1,5 +1,6 @@
 -- Field operations: rows by site through groups, and the production day rule in one place.
 -- Written against the Databricks documentation in December 2026. Run it in a development catalog first.
+-- The production day rule runs in production on Snowflake today. This is its Databricks form.
 
 CREATE TABLE IF NOT EXISTS prod.operations.machine_hour (
   ts            TIMESTAMP,     -- local time at the site
