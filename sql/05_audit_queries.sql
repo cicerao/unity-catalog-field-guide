@@ -1,6 +1,5 @@
 -- The reviews from chapter 5, as queries over system tables.
 -- Column names follow the documented schemas as of December 2026. Check them in your workspace before scheduling.
--- Not executed here.
 
 -- 1. Who changed access to the sensitive schemas in the last 30 days.
 SELECT event_time, user_identity.email AS changed_by, action_name, request_params

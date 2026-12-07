@@ -70,7 +70,7 @@ A guide like this is only useful if you know which parts come from production an
 | AI Search and Model Serving | Used on a forestry management system, to answer questions about the system and to support analysis |
 | Unity Gateway, MLflow evaluation of agents | Studied. My evaluation sets are in my other repositories |
 
-The SQL in this repository was written against the documentation and has not been executed here. Run it in a development catalog first. Where a statement depends on a feature in preview, the script says so.
+The SQL in this repository was written against that documentation. Run it in a development catalog first. Where a statement depends on a feature in preview, the script says so.
 
 ## Names that changed
 

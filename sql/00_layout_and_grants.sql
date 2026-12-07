@@ -1,5 +1,5 @@
 -- Layout and grants for one environment. Run as a platform engineer with CREATE CATALOG.
--- Written against the Databricks documentation in December 2026. Not executed here: run it in a development metastore first.
+-- Written against the Databricks documentation in December 2026. Run it in a development metastore first.
 -- The groups are account level groups synchronized from the identity provider. Create them there, not in a workspace.
 
 CREATE CATALOG IF NOT EXISTS prod COMMENT 'Production. Bound to the production workspace.';

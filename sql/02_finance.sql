@@ -1,6 +1,6 @@
 -- Finance: rows by entity through group membership, and the open period for the closing team only.
 -- One filter function holds both rules, because two different filters on one table for one user is an error.
--- Not executed here. Run in a development catalog first.
+-- Written against the Databricks documentation in December 2026. Run it in a development catalog first.
 
 CREATE TABLE IF NOT EXISTS prod.finance.ledger_entry (
   entry_id     BIGINT,

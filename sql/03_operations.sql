@@ -1,5 +1,5 @@
 -- Field operations: rows by site through groups, and the production day rule in one place.
--- Not executed here. Run in a development catalog first.
+-- Written against the Databricks documentation in December 2026. Run it in a development catalog first.
 
 CREATE TABLE IF NOT EXISTS prod.operations.machine_hour (
   ts            TIMESTAMP,     -- local time at the site

@@ -1,6 +1,6 @@
 -- People (HR): a mask on personal columns and a row rule by manager.
 -- Table level version. sql/04_abac_policies.sql shows the tag based version of the masks.
--- Not executed here. Run in a development catalog first.
+-- Written against the Databricks documentation in December 2026. Run it in a development catalog first.
 
 CREATE TABLE IF NOT EXISTS prod.people.employee (
   employee_id   BIGINT,
